@@ -16,23 +16,26 @@ description: Nested rule conformance tests
 section:
   - name: "banned"
     tests:
-    - name: "restricted_origin"
-      input:
-        resource:
-          value:
-            origin: "ir"
-      output: "{'banned': true}"
-    - name: "by_default"
-      input:
-        resource:
-          value:
-            origin: "de"
-      output: "{'banned': true}"
+      - name: "restricted_origin"
+        input:
+          resource:
+            value:
+              origin: "ir"
+        output:
+          expr: "{'banned': true}"
+      - name: "by_default"
+        input:
+          resource:
+            value:
+              origin: "de"
+        output:
+          expr: "{'banned': true}"
   - name: "permitted"
     tests:
-    - name: "valid_origin"
-      input:
-        resource:
-          value:
-            origin: "uk"
-      output: "{'banned': false}"
+      - name: "valid_origin"
+        input:
+          resource:
+            value:
+              origin: "uk"
+        output:
+          expr: "{'banned': false}"
